@@ -1,0 +1,99 @@
+{
+  "clauses": [
+    {
+      "excerpt": "The Fibonacci numbers are indexed by $F_0=0$, $F_1=F_2=1$, and $F_{n+2}=F_{n+1}+F_n$ for $n\\ge 0$.",
+      "id": "fibonacci-indexing",
+      "lean_fragment": "Nat.fib n / 2 + Nat.fib (n - 1)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The Fibonacci word $f=f_0f_1f_2\\ldots=0100101001001\\ldots$ is the infinite fixed point beginning with $0$ of the substitution $0\\mapsto 01$, $1\\mapsto 0$.",
+      "id": "fibonacci-word",
+      "lean_fragment": "def GargPrefixAntipowers.prefix : ℕ → List (Fin 2)\n  | 0 => [0]\n  | 1 => [0, 1]\n  | n + 2 => GargPrefixAntipowers.prefix (n + 1) ++ GargPrefixAntipowers.prefix n\n\nprivate theorem gargPrefixLength (i : ℕ) : i < (GargPrefixAntipowers.prefix i).length := by\n  induction i using Nat.twoStepInduction with\n  | zero => decide\n  | one => decide\n  | more n ih₀ ih₁ =>\n    rw [GargPrefixAntipowers.prefix, List.length_append]\n    omega\n\n/-- The letter at zero-based index i, read from the i-th finite prefix. -/\ndef GargPrefixAntipowers.word (i : ℕ) : Fin 2 :=\n  (GargPrefixAntipowers.prefix i).get ⟨i, gargPrefixLength i⟩",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For every integer $n\\ge 1$ for which $F_n$ is even, put $K=F_n-1$ and $L=F_n/2+F_{n-1}$.",
+      "id": "admissible-indices-and-length",
+      "lean_fragment": "def GargPrefixAntipowers.blockLength (n : ℕ) : ℕ :=\n  Nat.fib n / 2 + Nat.fib (n - 1)\n\n/-- Garg, Conjecture 18. The first F_n - 1 blocks of the specified length are distinct. -/\ndef wishpool_target_prop : Prop :=\n  ∀ n ≥ 1, Even (Nat.fib n) →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Prove that the length-$KL$ prefix of the Fibonacci word $f$ is a $K$-antipower with block length $L$. Equivalently, the blocks $B_j=(f_{jL},f_{jL+1},\\ldots,f_{(j+1)L-1})$ for $0\\le j<K$ are pairwise distinct.",
+      "id": "prefix-and-block-coordinates",
+      "lean_fragment": "∀ i j : ℕ,\n    i < Nat.fib n - 1 → j < Nat.fib n - 1 → i ≠ j →\n    (fun t : Fin (GargPrefixAntipowers.blockLength n) =>\n      GargPrefixAntipowers.word (i * GargPrefixAntipowers.blockLength n + t.val)) ≠\n    (fun t : Fin (GargPrefixAntipowers.blockLength n) =>\n      GargPrefixAntipowers.word (j * GargPrefixAntipowers.blockLength n + t.val))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A $k$-antipower is a concatenation of $k$ consecutive, pairwise distinct blocks of the same length.",
+      "id": "antipower-pairwise-distinction",
+      "lean_fragment": "∀ i j : ℕ,\n    i < Nat.fib n - 1 → j < Nat.fib n - 1 → i ≠ j →\n    (fun t : Fin (GargPrefixAntipowers.blockLength n) =>\n      GargPrefixAntipowers.word (i * GargPrefixAntipowers.blockLength n + t.val)) ≠\n    (fun t : Fin (GargPrefixAntipowers.blockLength n) =>\n      GargPrefixAntipowers.word (j * GargPrefixAntipowers.blockLength n + t.val))",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-6b7feb5d12a58a0692a59b5429cbc2be61918957",
+  "reading": {
+    "en": {
+      "contribution": "The target expresses the exact prefix claim by indexing the letters of the binary Fibonacci word from zero. For each admissible Fibonacci index it compares all distinct pairs of the prescribed consecutive blocks as functions on a common finite offset type.",
+      "credit": "Swapnil Garg posed Conjecture 18 in the cited paper. Theorem 6 and Proposition 17 in that paper give related all-start bounds and constructions. TrureTuring supplied the later formal proof of the exact prefix conjecture.",
+      "motivation": "Garg asks for an explicit block size that produces a prefix antipower at every positive index of an even Fibonacci number. The conjecture would sharpen the paper's bound on the limit inferior for the shortest prefix block length relative to the number of blocks.",
+      "statement": "For every integer $n\\ge 1$ for which $F_n$ is even, put $K=F_n-1$ and $L=F_n/2+F_{n-1}$. Prove that the length-$KL$ prefix of the Fibonacci word $f$ is a $K$-antipower with block length $L$. Equivalently, the blocks $B_j=(f_{jL},f_{jL+1},\\ldots,f_{(j+1)L-1})$ for $0\\le j<K$ are pairwise distinct.",
+      "title": "Garg’s Fibonacci Prefix Antipower Conjecture (Conjecture 18)"
+    },
+    "zh": {
+      "contribution": "形式化从零开始索引二元斐波那契词。对每个满足条件的斐波那契下标，把规定的连续块表示为同一有限偏移类型上的函数，并断言不同编号的块两两不相等。",
+      "credit": "该前缀猜想由 Swapnil Garg 在论文中作为猜想 18 提出。原文定理 6 和命题 17 给出相关的任意起点界与构造。TrureTuring 提供了这条前缀猜想的后续形式化证明。",
+      "motivation": "Garg 的猜想指定了一个块长，要求每个对应偶数斐波那契数的正下标都能在斐波那契词开头得到所需的反幂。该猜想给出最短前缀块长与块数之比的下极限的更紧上界。",
+      "statement": "对每个使 $F_n$ 为偶数的整数 $n\\ge 1$，令 $K=F_n-1$、$L=F_n/2+F_{n-1}$。证明斐波那契词 $f$ 的长为 $KL$ 的前缀是一个块长为 $L$ 的 $K$-反幂。等价地，$0\\le j<K$ 对应的各个块 $B_j=(f_{jL},f_{jL+1},\\ldots,f_{(j+1)L-1})$ 两两不同。",
+      "title": "Garg 的斐波那契词前缀反幂猜想（猜想 18）"
+    }
+  },
+  "repository": "lean4human/L4H-20261209-181428-F097-GargFibonacciPrefixAntipowers",
+  "review_scope": {
+    "boundary_cases": "The guard excludes n = 0 and the parity condition excludes n = 1 and n = 2. At n = 3 there is one block of length two, so there is no pair of different block indices. For even F_n at positive n, the halving, predecessor, and subtraction in the target have their intended integer values.",
+    "correspondence": {
+      "conclusion": "The K consecutive blocks of length L starting at zero are pairwise distinct. The first starts at zero and the last ends at position K times L minus one, so their concatenation is the unique prefix of length K times L.",
+      "correspondence": "At each offset t the Lean block function returns the letter at i times blockLength n plus t.val. Equality of those functions is equality of the two ordered blocks. Their inequality is the exact pairwise distinctness required for an antipower.",
+      "definitions": "The definition of antipower is on page 1, the zero-based convention is on page 2, and the substitution and positive Fibonacci indexing are on page 5. The frozen definitions use the resulting nested binary prefixes, with the usual extension F_0 = 0.",
+      "hypotheses": "The only index hypotheses are n at least one and evenness of Nat.fib n. The bounds on i and j and their inequality specify exactly which pairs of prefix blocks require comparison.",
+      "reviewer": "site-review-gO827yDvcXTT16p3Un3ZorsSR2FGXFxadSiz2ujO8c4",
+      "scope": "This audit covers the complete universal prefix assertion of Conjecture 18 in the cited version. The all-start statements in Theorem 6 and Proposition 17 and the conditional limit-inferior bound after Conjecture 18 are separate from the frozen target.",
+      "source_statement": "Garg's Conjecture 18 in section 3 on printed and PDF page 8 prescribes a prefix antipower of order F_n minus one and block length F_n divided by two plus F_(n-1) whenever the positive-index Fibonacci number F_n is even."
+    },
+    "dependencies": "The frozen target imports Mathlib and defines the word and block length locally. The private length lemma just licenses reading a letter from its finite prefix. The separately supplied Solution.lean refers to a pinned TrureTuring theorem.",
+    "domains": "The positive integers in the manuscript are represented by natural numbers with the explicit lower bound one. Block indices are zero-based natural numbers, offsets are the elements of Fin L, and letters are the digits in Fin 2.",
+    "nonvacuity": "The assumptions hold at n = 3 and at n = 6. At n = 6 we have F_6 = 8 and F_5 = 5, which gives seven length-nine blocks and allows distinct indices such as zero and one.",
+    "preparer": "site-publication-6b7feb5d12a58a0692a59b5429cbc2be61918957",
+    "reviewer": "site-review-gO827yDvcXTT16p3Un3ZorsSR2FGXFxadSiz2ujO8c4",
+    "source_sha256": "5743c88eeea5ec58ae2808330716ad1cc3ae1531b4f560757c048083f02de571",
+    "target_digest": "b72cb24e09d324692a511491029ed33f5d03b1d9263a94e7d68120ae3eef5260"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Swapnil Garg"
+    ],
+    "locator": "§3, Conjecture 18, printed p. 8 (PDF p. 8), before the conditional liminf bound and Acknowledgements.",
+    "path": "README.md",
+    "prior_credit": "Garg proves an all-start linear upper bound in Theorem 6 and gives an all-start construction with block length $2F_n$ in Proposition 17. Garg poses the exact prefix claim separately as Conjecture 18.",
+    "revision": "6b7feb5d12a58a0692a59b5429cbc2be61918957",
+    "sha256": "5743c88eeea5ec58ae2808330716ad1cc3ae1531b4f560757c048083f02de571"
+  },
+  "source_digest": "5743c88eeea5ec58ae2808330716ad1cc3ae1531b4f560757c048083f02de571",
+  "sources": {
+    "README.md": {
+      "sha256": "5743c88eeea5ec58ae2808330716ad1cc3ae1531b4f560757c048083f02de571"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\n/-- The finite Fibonacci prefixes from the substitution 0 ↦ 01, 1 ↦ 0. -/\ndef GargPrefixAntipowers.prefix : ℕ → List (Fin 2)\n  | 0 => [0]\n  | 1 => [0, 1]\n  | n + 2 => GargPrefixAntipowers.prefix (n + 1) ++ GargPrefixAntipowers.prefix n\n\nprivate theorem gargPrefixLength (i : ℕ) : i < (GargPrefixAntipowers.prefix i).length := by\n  induction i using Nat.twoStepInduction with\n  | zero => decide\n  | one => decide\n  | more n ih₀ ih₁ =>\n    rw [GargPrefixAntipowers.prefix, List.length_append]\n    omega\n\n/-- The letter at zero-based index i, read from the i-th finite prefix. -/\ndef GargPrefixAntipowers.word (i : ℕ) : Fin 2 :=\n  (GargPrefixAntipowers.prefix i).get ⟨i, gargPrefixLength i⟩\n\ndef GargPrefixAntipowers.blockLength (n : ℕ) : ℕ :=\n  Nat.fib n / 2 + Nat.fib (n - 1)\n\n/-- Garg, Conjecture 18. The first F_n - 1 blocks of the specified length are distinct. -/\ndef wishpool_target_prop : Prop :=\n  ∀ n ≥ 1, Even (Nat.fib n) → ∀ i j : ℕ,\n    i < Nat.fib n - 1 → j < Nat.fib n - 1 → i ≠ j →\n    (fun t : Fin (GargPrefixAntipowers.blockLength n) =>\n      GargPrefixAntipowers.word (i * GargPrefixAntipowers.blockLength n + t.val)) ≠\n    (fun t : Fin (GargPrefixAntipowers.blockLength n) =>\n      GargPrefixAntipowers.word (j * GargPrefixAntipowers.blockLength n + t.val))\n",
+    "state": "preparing",
+    "target_digest": "b72cb24e09d324692a511491029ed33f5d03b1d9263a94e7d68120ae3eef5260"
+  },
+  "target_id": "proposition"
+}
