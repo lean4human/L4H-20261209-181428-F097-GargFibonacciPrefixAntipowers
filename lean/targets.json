@@ -9,5 +9,33 @@
   "harness_revision": "7c4d354f939d2feac97eac7fb0ee0a1ef09fe091",
   "repository": "lean4human/L4H-20261209-181428-F097-GargFibonacciPrefixAntipowers",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For every integer $n\\ge 1$ for which $F_n$ is even, put $K=F_n-1$ and $L=F_n/2+F_{n-1}$. Prove that the length-$KL$ prefix of the Fibonacci word $f$ is a $K$-antipower with block length $L$. Equivalently, the blocks $B_j=(f_{jL},f_{jL+1},\\ldots,f_{(j+1)L-1})$ for $0\\le j<K$ are pairwise distinct.",
+          "title": "Garg’s Fibonacci Prefix Antipower Conjecture (Conjecture 18)",
+          "value": "The conjecture specifies an explicit block length for $F_n-1$ consecutive distinct blocks at the start of the Fibonacci word. Garg derives a conditional upper bound of $\\sqrt{5}/2$ on the limit inferior of the ratio of the shortest prefix block length to the number of blocks."
+        },
+        "zh": {
+          "statement": "对每个使 $F_n$ 为偶数的整数 $n\\ge 1$，令 $K=F_n-1$、$L=F_n/2+F_{n-1}$。证明斐波那契词 $f$ 的长为 $KL$ 的前缀是一个块长为 $L$ 的 $K$-反幂。等价地，$0\\le j<K$ 对应的各个块 $B_j=(f_{jL},f_{jL+1},\\ldots,f_{(j+1)L-1})$ 两两不同。",
+          "title": "Garg 的斐波那契词前缀反幂猜想（猜想 18）",
+          "value": "猜想为斐波那契词开头的 $F_n-1$ 个连续且两两不同的块给出了明确的块长。Garg 据此推导出一个条件上界，即最短前缀块长与块数之比的下极限至多为 $\\sqrt{5}/2$。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Swapnil Garg"
+        ],
+        "locator": "§3, Conjecture 18, printed p. 8 (PDF p. 8), before the conditional liminf bound and Acknowledgements.",
+        "path": "README.md",
+        "prior_credit": "Garg proves an all-start linear upper bound in Theorem 6 and gives an all-start construction with block length $2F_n$ in Proposition 17. Garg poses the exact prefix claim separately as Conjecture 18.",
+        "revision": "6b7feb5d12a58a0692a59b5429cbc2be61918957",
+        "sha256": "5743c88eeea5ec58ae2808330716ad1cc3ae1531b4f560757c048083f02de571"
+      },
+      "state": "preparing",
+      "target_digest": "b72cb24e09d324692a511491029ed33f5d03b1d9263a94e7d68120ae3eef5260"
+    }
+  }
 }
