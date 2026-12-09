@@ -1,0 +1,73 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The manuscript's F_0 = 0 is the usual extension compatible with the stated recurrence. The positive lower bound on n means n - 1 is a legitimate predecessor.",
+      "clause": "fibonacci-indexing",
+      "conclusion": "Each occurrence of Nat.fib n and Nat.fib (n - 1) refers to the same Fibonacci numbers as the manuscript, preserving the values in the parity test, block count, and length.",
+      "definitions": "Mathlib's Nat.fib has the base values zero and one and the usual two-step recurrence. These give F_2 = 1 and agree with the paper's F_1 = F_2 = 1 convention.",
+      "dependencies": "The target uses Mathlib's Nat.fib definition for the numeric sequence, and does not require an additional numerical convention from the separate word construction.",
+      "hypotheses": "The base values and recurrence define the Fibonacci sequence in the manuscript. The target uses the fixed Nat.fib sequence, so it needs no hypotheses about an arbitrary sequence.",
+      "nonvacuity": "These initial values and recurrence define a sequence on every natural index. In particular the sequence has F_3 = 2 and F_6 = 8, both of which satisfy the parity predicate.",
+      "quantifiers": "The recurrence specifies the number at every nonnegative index after the two base indices. The conjecture quantifies over positive indices of that same sequence.",
+      "scope_and_credit": "Page 5 of Garg's paper gives the positive-index convention for the standard Fibonacci sequence. The frozen manuscript explicitly records the compatible zeroth term used by Mathlib.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The first prefix is [0] and the second is [0,1]. The private length lemma ensures that each diagonal index i is available in the corresponding list, including i = 0.",
+      "clause": "fibonacci-word",
+      "conclusion": "The definition word i reads the zero-based letter at index i from the i-th finite prefix. That letter agrees with the limiting substitution word because all later iterates retain this prefix.",
+      "definitions": "The two base lists are the zeroth and first iterates of 0 under 0 to 01 and 1 to 0. Applying the substitution gives the recursion S_(m+2) = S_(m+1) followed by S_m, exactly the order in the frozen prefix definition.",
+      "dependencies": "The frozen definition uses the local list recursion and its length lemma. The alphabet is Fin 2, with literal digits zero and one in the order of the source substitution.",
+      "hypotheses": "The fixed point begins with 0, as does the base prefix. Each iterate is a prefix of the next and defines the same previously available letters, so no word property has to be assumed separately.",
+      "nonvacuity": "The substitution generates the prefixes 0, 01, 010, and 01001 and continues with growing lengths. This gives the binary word shown in both languages.",
+      "quantifiers": "The source fixes one infinite word, and Lean defines its letter at each natural index. There is no universal quantifier over arbitrary words or substitutions.",
+      "scope_and_credit": "The binary Fibonacci word here is the one defined at the start of section 3 in Garg's paper, with exactly the letter convention used by the antipower conjecture.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Indices one and two have odd Fibonacci value. Any remaining admissible n is at least three and has F_n at least two, so natural subtraction by one and the block length both have their intended positive values.",
+      "clause": "admissible-indices-and-length",
+      "conclusion": "Every admissible n is tested at the single length F_n divided by two plus F_(n-1) and with exactly F_n minus one blocks, in the positive direction of the conjecture.",
+      "definitions": "The block index bounds use Nat.fib n - 1 for K. The local blockLength definition uses Nat.fib n divided by two plus Nat.fib (n - 1), as prescribed for L.",
+      "dependencies": "This clause uses Mathlib's natural-number arithmetic and Even predicate. Block length is computed locally from Nat.fib without an existence or minimization hypothesis.",
+      "hypotheses": "Even (Nat.fib n) tests the parity of the Fibonacci value rather than of the index. Under that hypothesis, natural division by two agrees with the exact quotient in the paper.",
+      "nonvacuity": "The example n = 6 has F_n = 8 and F_(n-1) = 5, so the guard is satisfied and the exact parameters are K = 7 and L = 9.",
+      "quantifiers": "The manuscript quantifies over every integer n at least one. Lean quantifies over natural n with the same lower bound and retains every index with even Fibonacci value.",
+      "scope_and_credit": "The exact K and L and the evenness restriction are Garg's Conjecture 18 on page 8. Other block sizes in the paper's all-start construction are outside this assertion.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The first block begins at index zero. The last index K minus one gives a last letter at K times L minus one, and Fin L excludes the first offset past each block.",
+      "clause": "prefix-and-block-coordinates",
+      "conclusion": "Block i takes exactly the consecutive positions from i times L to (i + 1) times L minus one. Their succession covers the prefix from zero to K times L minus one without a gap or overlap.",
+      "definitions": "A block i is the function whose input t has type Fin L and whose value is at absolute index i times L plus t.val. The offset set orders the letters from zero through L minus one.",
+      "dependencies": "The block functions only depend on the local word, the local blockLength, and the Mathlib finite index type. There is no independent choice of a prefix word, start, or offsets.",
+      "hypotheses": "The only additional hypotheses here are that both tested block indices lie below K and that they are different. Positivity of K and L follows from the hypotheses on n.",
+      "nonvacuity": "At n = 6 the target compares the seven blocks with starts 0, 9, 18, 27, 36, 45, and 54. These length-nine blocks partition the prefix of length 63.",
+      "quantifiers": "The manuscript uses all block indices j from zero up to but excluding K. The Lean proposition uses two natural indices i and j with exactly those bounds to compare the blocks.",
+      "scope_and_credit": "Conjecture 18 specifies a prefix of the Fibonacci word. The absolute offsets implement that start at zero. Garg's all-start results are separately identified in the bibliography and credit.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At n = 3 the one block is a valid antipower of order one. There is no distinct pair of indices in that case, so the universal comparison correctly imposes no extra demand.",
+      "clause": "antipower-pairwise-distinction",
+      "conclusion": "The Lean consequent is inequality of the two block functions. This is the required distinctness of their contents, and the prefix partition then yields an antipower exactly as defined on page 1.",
+      "definitions": "Each block is an ordered tuple over the same finite offset domain. Function equality is equality at every offset, which is exactly equality of the two equal-length blocks.",
+      "dependencies": "The comparison uses ordinary Lean function equality on Fin L to Fin 2, with the common offset type and the word supplied by Target.lean. No theorem from TrureTuring appears in the target.",
+      "hypotheses": "Both blocks have the prescribed common length and are drawn from the consecutive prefix partition. The inequality of their indices is the condition for comparing two different member blocks.",
+      "nonvacuity": "At n = 6 the distinct indices zero and one both lie below seven. For them and the other distinct pairs the target demands inequality of actual length-nine words.",
+      "quantifiers": "The antipower definition requires distinctness for every pair of different blocks among the K blocks. The universal i and j together with i not equal to j express this pairwise condition.",
+      "scope_and_credit": "The antipower definition is credited in the paper to Fici, Restivo, Silva and Zamboni. The exact prefix conjecture is posed by Garg and the later formal theorem is credited to TrureTuring.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "80aac5f6a06fca7f8756770df5bfc4685c93ae45595e4384cc2b2fe82ee3266d",
+  "repository": "lean4human/L4H-20261209-181428-F097-GargFibonacciPrefixAntipowers",
+  "reviewer_operation": "site-review-gO827yDvcXTT16p3Un3ZorsSR2FGXFxadSiz2ujO8c4",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The original statement and definitions sections of the frozen README cover all of Garg's Conjecture 18, with the antipower definition from page 1, zero-based indexing from page 2, and the Fibonacci word and number conventions from page 5. The clauses account for the recurrence, alphabet and substitution, universal index and evenness restriction, specified block count and length, first-block start and offset bounds, and the inequality of blocks for every distinct pair. The prescribed prefix is unique once the count and length are fixed. No additional assertion in the conjecture remains outside these clauses. The paper gives the limit-inferior inequality after the conjecture as a conditional consequence.",
+  "source_digest": "5743c88eeea5ec58ae2808330716ad1cc3ae1531b4f560757c048083f02de571",
+  "target_id": "proposition"
+}

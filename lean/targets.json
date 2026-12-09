@@ -24,6 +24,30 @@
           "value": "猜想为斐波那契词开头的 $F_n-1$ 个连续且两两不同的块给出了明确的块长。Garg 据此推导出一个条件上界，即最短前缀块长与块数之比的下极限至多为 $\\sqrt{5}/2$。"
         }
       },
+      "review": {
+        "boundary_cases": "The guard excludes n = 0 and the parity condition excludes n = 1 and n = 2. At n = 3 there is one block of length two, so there is no pair of different block indices. For even F_n at positive n, the halving, predecessor, and subtraction in the target have their intended integer values.",
+        "correspondence": {
+          "conclusion": "The K consecutive blocks of length L starting at zero are pairwise distinct. The first starts at zero and the last ends at position K times L minus one, so their concatenation is the unique prefix of length K times L.",
+          "correspondence": "At each offset t the Lean block function returns the letter at i times blockLength n plus t.val. Equality of those functions is equality of the two ordered blocks. Their inequality is the exact pairwise distinctness required for an antipower.",
+          "definitions": "The definition of antipower is on page 1, the zero-based convention is on page 2, and the substitution and positive Fibonacci indexing are on page 5. The frozen definitions use the resulting nested binary prefixes, with the usual extension F_0 = 0.",
+          "hypotheses": "The only index hypotheses are n at least one and evenness of Nat.fib n. The bounds on i and j and their inequality specify exactly which pairs of prefix blocks require comparison.",
+          "reviewer": "site-review-gO827yDvcXTT16p3Un3ZorsSR2FGXFxadSiz2ujO8c4",
+          "scope": "This audit covers the complete universal prefix assertion of Conjecture 18 in the cited version. The all-start statements in Theorem 6 and Proposition 17 and the conditional limit-inferior bound after Conjecture 18 are separate from the frozen target.",
+          "source_statement": "Garg's Conjecture 18 in section 3 on printed and PDF page 8 prescribes a prefix antipower of order F_n minus one and block length F_n divided by two plus F_(n-1) whenever the positive-index Fibonacci number F_n is even."
+        },
+        "dependencies": "The frozen target imports Mathlib and defines the word and block length locally. The private length lemma just licenses reading a letter from its finite prefix. The separately supplied Solution.lean refers to a pinned TrureTuring theorem.",
+        "domains": "The positive integers in the manuscript are represented by natural numbers with the explicit lower bound one. Block indices are zero-based natural numbers, offsets are the elements of Fin L, and letters are the digits in Fin 2.",
+        "evidence": {
+          "audit_sha256": "4c0635aeac5ed082760245bbe3b4e89b9a15f096b342e69ecbc00041782739cc",
+          "owner_pull_request": 1,
+          "proposal_sha256": "80aac5f6a06fca7f8756770df5bfc4685c93ae45595e4384cc2b2fe82ee3266d"
+        },
+        "nonvacuity": "The assumptions hold at n = 3 and at n = 6. At n = 6 we have F_6 = 8 and F_5 = 5, which gives seven length-nine blocks and allows distinct indices such as zero and one.",
+        "preparer": "site-publication-6b7feb5d12a58a0692a59b5429cbc2be61918957",
+        "reviewer": "site-review-gO827yDvcXTT16p3Un3ZorsSR2FGXFxadSiz2ujO8c4",
+        "source_sha256": "5743c88eeea5ec58ae2808330716ad1cc3ae1531b4f560757c048083f02de571",
+        "target_digest": "b72cb24e09d324692a511491029ed33f5d03b1d9263a94e7d68120ae3eef5260"
+      },
       "source": {
         "authors": [
           "Swapnil Garg"
@@ -34,7 +58,7 @@
         "revision": "6b7feb5d12a58a0692a59b5429cbc2be61918957",
         "sha256": "5743c88eeea5ec58ae2808330716ad1cc3ae1531b4f560757c048083f02de571"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "b72cb24e09d324692a511491029ed33f5d03b1d9263a94e7d68120ae3eef5260"
     }
   }
